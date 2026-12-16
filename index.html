@@ -72,7 +72,19 @@ h2{font-size:1.15rem;margin:0 0 12px}
 .rv .line b{flex:none}
 .rv .bad{color:var(--bad)} .rv .ok{color:var(--ok)}
 .hint{font-size:.8rem;color:var(--muted);margin-top:14px}
-@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+/* hiệu ứng nháy khi chọn đáp án */
+@keyframes flashOk{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 70%,transparent);background:color-mix(in srgb,var(--ok) 35%,var(--surface))}60%{box-shadow:0 0 0 14px color-mix(in srgb,var(--ok) 0%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes flashBad{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--bad) 70%,transparent);background:color-mix(in srgb,var(--bad) 35%,var(--surface))}60%{box-shadow:0 0 0 14px color-mix(in srgb,var(--bad) 0%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@keyframes cardOk{0%{border-color:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 35%,transparent)}100%{border-color:var(--line);box-shadow:0 0 0 0 transparent}}
+@keyframes cardBad{0%{border-color:var(--bad);box-shadow:0 0 0 4px color-mix(in srgb,var(--bad) 35%,transparent)}100%{border-color:var(--line);box-shadow:0 0 0 0 transparent}}
+.opt.ok.picked{animation:flashOk .7s ease-out}
+.opt.bad.picked{animation:flashBad .7s ease-out,shake .4s ease-out}
+.card.r-ok{animation:cardOk .9s ease-out}
+.card.r-bad{animation:cardBad .9s ease-out}
+.verdict{animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}.opt.picked,.card.r-ok,.card.r-bad,.verdict{animation:none!important}}
 </style>
 
 <div class="wrap">
@@ -125,12 +137,12 @@ function render(){
       <div class="bar-row"><span>Câu ${st.i+1} / ${total}</span><span>Đúng ${right} / ${st.answers.length}</span></div>
       <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div class="fill" style="width:${pct}%"></div></div>
     </div>
-    <div class="card">
+    <div class="card ${done?(st.picked===q.a?'r-ok':'r-bad'):''}">
       <div class="qno">Câu ${q.n} trong bộ đề</div>
       <p class="q">${esc(q.q)}</p>
       <ul class="opts">${['A','B','C','D'].filter(k=>q.o[k]!==undefined).map(k=>{
         let c='';
-        if(done){ if(k===q.a)c='ok'; else if(k===st.picked)c='bad'; else c='dim'; }
+        if(done){ if(k===q.a)c='ok'; else if(k===st.picked)c='bad'; else c='dim'; if(k===st.picked)c+=' picked'; }
         return `<li><button class="opt ${c}" type="button" data-k="${k}" ${done?'disabled':''}><span class="k">${k}</span><span class="t">${esc(q.o[k])}</span></button></li>`}).join('')}</ul>
       ${done?(st.picked===q.a
         ?`<div class="verdict ok" role="status">✓ Đúng rồi</div>`
