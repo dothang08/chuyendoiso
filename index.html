@@ -1,0 +1,193 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ôn tập chuyển đổi số</title>
+<meta name="claude:search" content="Bài trắc nghiệm ôn tập về chuyển đổi số gồm 30 câu hỏi bốn đáp án. Chọn đáp án, trang báo đúng hoặc sai ngay, cho xem đáp án đúng, tính điểm và cho làm lại các câu sai. Giao diện sáng tối, dùng được trên điện thoại. Còn gọi là quiz, thi trắc nghiệm online.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: một cột hẹp, thanh tiến độ cố định phía trên, mỗi lần một câu hỏi lớn, bốn đáp án xếp dọc */
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --fg:#10222e; --muted:#5b6f7c; --line:#d5dee4;
+  --accent:#0b6e8a; --accent-fg:#ffffff; --accent-soft:#e0f0f5;
+  --ok:#0f7a45; --ok-bg:#dff3e7; --bad:#b4232c; --bad-bg:#fbe4e5;
+  --font:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c161d; --surface:#142530; --fg:#e6eff4; --muted:#93a8b5; --line:#274050;
+  --accent:#4cc0de; --accent-fg:#06222c; --accent-soft:#143745;
+  --ok:#52d48c; --ok-bg:#12382a; --bad:#ff8b92; --bad-bg:#46191e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c161d; --surface:#142530; --fg:#e6eff4; --muted:#93a8b5; --line:#274050;
+  --accent:#4cc0de; --accent-fg:#06222c; --accent-soft:#143745;
+  --ok:#52d48c; --ok-bg:#12382a; --bad:#ff8b92; --bad-bg:#46191e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.55;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.78rem;letter-spacing:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{border:1px solid var(--line);background:var(--surface);padding:10px 16px;border-radius:8px;font-weight:600}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.sm{padding:6px 12px;font-size:.85rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px}
+h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.2;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+h2{font-size:1.15rem;margin:0 0 12px}
+.muted{color:var(--muted)}
+.opts-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chk{display:flex;gap:10px;align-items:center;margin:16px 0 0;font-weight:500}
+.chk input{width:20px;height:20px;accent-color:var(--accent)}
+/* quiz */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0 12px;z-index:5}
+.bar-row{display:flex;justify-content:space-between;gap:12px;font-size:.88rem;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:8px}
+.track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.fill{height:100%;background:var(--accent);width:0;transition:width .3s}
+.qno{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.q{font-size:clamp(1.1rem,3.6vw,1.3rem);font-weight:600;line-height:1.5;margin:0 0 18px;text-wrap:pretty}
+.opts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.opt{width:100%;display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:13px 14px;min-width:0}
+.opt:not(:disabled):hover{border-color:var(--accent);background:var(--accent-soft)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.9rem;background:var(--accent-soft);color:var(--accent)}
+.opt .t{min-width:0;overflow-wrap:anywhere;padding-top:3px}
+.opt:disabled{cursor:default;color:var(--fg)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok .k{background:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad .k{background:var(--bad);color:var(--bg)}
+.opt.dim{opacity:.6}
+.verdict{margin-top:16px;padding:12px 14px;border-radius:10px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.verdict.ok{background:var(--ok-bg);color:var(--ok)}
+.verdict.bad{background:var(--bad-bg);color:var(--bad)}
+.verdict span{font-weight:500;color:var(--fg)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+/* result */
+.score{font-size:clamp(3rem,14vw,4.5rem);font-weight:800;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.score small{font-size:.4em;color:var(--muted);font-weight:600}
+.review{display:grid;gap:12px;margin-top:20px}
+.rv{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--surface)}
+.rv p{margin:0 0 8px;font-weight:600}
+.rv .line{display:flex;gap:8px;margin-top:4px;font-size:.93rem;overflow-wrap:anywhere}
+.rv .line b{flex:none}
+.rv .bad{color:var(--bad)} .rv .ok{color:var(--ok)}
+.hint{font-size:.8rem;color:var(--muted);margin-top:14px}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Ôn tập chuyển đổi số<small id="count"></small></div>
+    <button class="btn sm" id="theme" type="button" aria-label="Đổi giao diện sáng tối">Sáng / Tối</button>
+  </header>
+  <main id="app"></main>
+</div>
+
+<script>
+const DATA = [{"n": 61, "q": "Hiện nay, chợ giao dịch nông sản Sơn La được xây dựng nhằm hỗ trợ quảng bá, tiêu thụ sản phẩm nông nghiệp của tỉnh trên môi trường số. Đâu là địa chỉ truy cập?", "o": {"A": "https://sonla.sanviet.vn", "B": "https://nongsan.sonla.vn", "C": "https://nongsan. sonla.com", "D": "https://nongsan. sonla.gov"}, "a": "A"}, {"n": 62, "q": "Phát biểu đúng nhất về lợi ích chuyển đổi số trong học tập là gì?", "o": {"A": "Giúp học tập mọi lúc, mọi nơi", "B": "Bị hạn chế khả năng tiếp cận nhiều tài liệu học tập", "C": "Tiếp cận nguồn tài liệu khổng lồ và phải trả chi phí nhiều hơn", "D": "Giới hạn việc tìm kiếm thông tin"}, "a": "A"}, {"n": 63, "q": "Giải pháp chuyển đổi số trong nông nghiệp là gì?", "o": {"A": "Áp dụng các công nghệ số trong nông nghiệp", "B": "Liên kết theo chuỗi hàng hóa", "C": "Thay đổi phương thức vận chuyển", "D": "Thay đổi liên kết 04 nhà Nhà nông, Nhà khoa học, Nhà nước, Doanh nghiệp"}, "a": "A"}, {"n": 64, "q": "Đâu là giải pháp chuyển đổi số trong nông nghiệp?", "o": {"A": "Ứng dụng nền tảng số trong canh tác nông nghiệp", "B": "Ứng dụng nền tảng số trong liên kết theo chuỗi giá trị", "C": "Ứng dụng nền tảng số trong quản trị, sản xuất, quảng bá sản phẩm", "D": "Tất cả các đáp án"}, "a": "D"}, {"n": 65, "q": "Theo Quyết định số 505/QĐ-TTg ngày 22/04/2022 của Thủ tướng Chính phủ, Ngày chuyển đổi số Quốc gia là ngày nào?", "o": {"A": "Ngày 30 tháng 4 hằng năm", "B": "Ngày 19 tháng 8 hằng năm", "C": "Ngày 02 tháng 9 hằng năm", "D": "Ngày 10 tháng 10 hằng năm"}, "a": "D"}, {"n": 66, "q": "Lợi ích khi sử dụng tài khoản dịch vụ công trực tuyến là gì?", "o": {"A": "Giúp giảm thời gian, chi phí đi lại cho việc gửi hồ sơ và nhận kết quả của các tổ chức, cá nhân", "B": "Tránh được tệ nhũng nhiễu, quan liêu, phiền hà từ một bộ phận cán bộ công quyền, hách dịch", "C": "Tăng tính công khai, minh mạch của thủ tục hành chính, nâng cao trách nhiệm của cán bộ công chức được phân công xử lý hồ sơ thủ tục hành chính", "D": "Tất cả các đáp án"}, "a": "D"}, {"n": 67, "q": "Mã định danh là dãy số xác định nhân thân của mỗi công dân do Bộ Công an cấp. Mỗi công dân được cấp một mã định danh duy nhất từ khi sinh ra đến khi mất đi và không lặp lại ở người khác. Mã định danh cá nhân có tác dụng gì?", "o": {"A": "Dùng để tra cứu thông tin trong Cơ sở dữ liệu quốc gia về dân cư", "B": "Thay cho mã số thuế cá nhân để khai báo thuế", "C": "Dùng thay cho giấy tờ tùy thân khi mua bán nhà ở", "D": "Đáp án A, B đúng"}, "a": "D"}, {"n": 68, "q": "Khi triển khai chuyển đổi số, người dân vùng sâu, vùng xa có thể tiếp cận, sử dụng các dịch vụ y tế nào sau đây?", "o": {"A": "Có thể tiếp cận với các dịch vụ khám bệnh từ xa với đội ngũ y, bác sĩ ở tuyến Trung ương", "B": "Có thể tiếp cận với dịch vụ khám và chẩn đoán bệnh trực tuyến từ các bệnh viện lớn như Bạch Mai, Việt Đức, Đại học Y Hà Nội,…", "C": "Có thể tiếp cận với dịch vụ khám và chẩn đoán bệnh trực tuyến ở các bệnh viện do mình lựa chọn nếu bệnh viện đó có cung cấp dịch vụ khám và chẩn đoán bệnh trực tuyến, từ xa.", "D": "Tất cả các đáp án"}, "a": "D"}, {"n": 69, "q": "Để xem được các bộ phim trên Internet người dân vùng sâu, vùng xa phải làm những gì?", "o": {"A": "Có đường Internet tốc độ cao", "B": "Có kỹ năng sử dụng máy tính hoặc điện thoại thông minh", "C": "Có tài khoản trên trang web phim ảnh trong nước và quốc tế", "D": "Tất cả các đáp án"}, "a": "D"}, {"n": 70, "q": "Để chủ động phòng tránh các hoạt động lừa đảo qua không gian mạng, người dân khi sử dụng các dịch vụ trên không gian mạng phải làm gì?", "o": {"A": "Nâng cao tinh thần cảnh giác, nhất là trong việc cung cấp, trao đổi, chia sẻ thông tin cá nhân trên mạng xã hội. Giữ bí mật thông tin cá nhân, không cung cấp thông tin cá nhân, số điện thoại, địa chỉ nhà ở, thông tin về tài khoản ngân hàng, tài khoản các dịch vụ trên Internet,... cho bất kỳ người lạ nào gọi đến", "B": "Không chuyển tiền cho bất cứ ai, bất cứ yêu cầu nào khi không có căn cứ cụ thể, rõ ràng bằng văn bản của cơ quan có thẩm quyền", "C": "Trong mọi trường hợp, không cho mượn, cho thuê các giấy tờ cá nhân như: Căn cước công dân, giấy chứng minh nhân dân, sổ hộ khẩu hoặc thẻ ngân hàng, không bán, cho mượn, cho thuê tài khoản ngân hàng, không nhận chuyển khoản ngân hàng hay nhận tiền chuyển khoản của ngân hàng cho người không quen biết", "D": "Tất cả các đáp án"}, "a": "D"}, {"n": 71, "q": "Bảo mật 2 lớp thường được dùng trong quá trình đăng nhập vào các tài khoản ngân hàng, ví điện tử,… nhằm bảo vệ tài khoản tốt hơn. Dưới đây, đâu không phải là phương thức bảo mật lớp 2 phổ biến?", "o": {"A": "Xác thực qua SMS", "B": "Gọi điện", "C": "Mã OTP", "D": "Chat Zalo"}, "a": "D"}, {"n": 72, "q": "Bảo mật 2 lớp thường được dùng trong quá trình đăng nhập vào các tài khoản ngân hàng, ví điện tử,… nhằm bảo vệ tài khoản tốt hơn. Phát biểu nào sau đây là đúng về bảo mật 2 lớp?", "o": {"A": "Bảo mật 2 lớp là giải pháp tạo thêm một bước xác thực, yêu cầu người dùng nhập thêm mã xác thực", "B": "Bảo mật 2 lớp là việc thêm một bước vào hoạt động đăng nhập thông thường của bạn", "C": "Bảo mật 2 lớp còn được gọi là việc xác thực hai yếu tố", "D": "Tất cả các đáp án"}, "a": "D"}, {"n": 73, "q": "Các lưu ý nào để thanh toán trực tuyến an toàn?", "o": {"A": "Không cung cấp mã CVV/CVC, mã OTP, mật khẩu và thông tin xác thực cho người khác; chỉ nhập thông tin thẻ tại kênh thanh toán đáng tin cậy.", "B": "Tuyệt đối không truy cập đường link internet lạ được gửi đến tin nhắn điện thoại hay email", "C": "Không cung cấp tên truy cập, mật khẩu, mã OTP", "D": "Tất cả các đáp án"}, "a": "D"}, {"n": 74, "q": "Người dùng có thể tiếp cận và chia sẻ thông tin một cách nhanh chóng, tiện lợi, không phụ thuộc vào vị trí địa lý khi người dùng kết nối vào đâu?", "o": {"A": "Laptop", "B": "Máy tính", "C": "Mạng máy tính", "D": "Internet"}, "a": "D"}, {"n": 75, "q": "Trong hoạt động chuyển đổi số (ví dụ trường hợp chuyển đổi số cho trong một tổ chức) đâu là thành phần quan trọng nhất?", "o": {"A": "Phần mềm", "B": "Phần cứng", "C": "Màn hình", "D": "Dữ liệu"}, "a": "D"}, {"n": 76, "q": "Theo khuyến cáo của Tổ chức Y tế Thế giới trẻ em ở độ tuổi nào không nên tiếp xúc với màn hình điện tử?", "o": {"A": "Dưới 1 tuổi", "B": "Dưới 2 tuổi", "C": "Dưới 3 tuổi", "D": "Dưới 4 tuổi"}, "a": "A"}, {"n": 77, "q": "Theo Cẩm nang chuyển đổi số của Bộ thông tin và Truyền thông phát hành, để thúc đẩy chuyển đổi số cần những công nghệ số nào?", "o": {"A": "Trí tuệ nhân tạo (AI)", "B": "Internet vạn vật (IoT)", "C": "Dữ liệu lớn (Big Data) và Điện toán đám mây (Cloud)", "D": "Tất cả các đáp án"}, "a": "D"}, {"n": 78, "q": "Đâu là Cổng thông tin điện tử tỉnh Sơn la?", "o": {"A": "https://cchc.sonla.gov.vn", "B": "https://congthongtin.sonla.gov.vn", "C": "https://kiennghicutri.sonla.gov.vn", "D": "https://sonla.gov.vn"}, "a": "D"}, {"n": 79, "q": "Mục tiêu chung của Phong trào “Bình dân học vụ số” nhằm phổ cập tri thức nào cho người dân?", "o": {"A": "Tri thức cơ bản về nấu ăn và làm vườn.", "B": "Tri thức cơ bản về chuyển đổi số và kỹ năng số.", "C": "Tri thức về lịch sử và văn hóa địa phương.", "D": "Tri thức về quản lý tài chính cá nhân."}, "a": "B"}, {"n": 80, "q": "Theo mục tiêu chung, mọi người dân cần được trang bị kiến thức, kỹ năng số để làm gì?", "o": {"A": "Để có thể tham gia các cuộc thi công nghệ cao.", "B": "Để áp dụng trong cuộc sống hàng ngày nhằm nắm bắt, tận dụng, khai thác thành quả khoa học, công nghệ.", "C": "Để trở thành chuyên gia lập trình.", "D": "Để phát triển các ứng dụng di động."}, "a": "B"}, {"n": 81, "q": "Phong trào “Bình dân học vụ số” góp phần phát huy sức mạnh của cả hệ thống chính trị trong việc nào sau đây?", "o": {"A": "Tổ chức các lễ hội văn hóa truyền thống.", "B": "Tuyên truyền, nâng cao nhận thức và hành động của các cấp ủy, chính quyền về chuyển đổi số.", "C": "Xây dựng các công trình công cộng mới.", "D": "Phát triển các môn thể thao điện tử."}, "a": "B"}, {"n": 82, "q": "Phong trào “Bình dân học vụ số” yêu cầu cán bộ, đảng viên cần thực hiện điều gì?", "o": {"A": "Chỉ đạo chung chung mà không tham gia trực tiếp.", "B": "Tập trung vào việc phát triển hạ tầng mạng.", "C": "Gương mẫu thực hiện Phong trào, góp phần lan tỏa tinh thần tự học, tự nâng cao tri thức, kỹ năng.", "D": "Chỉ tham gia vào các hoạt động quyên góp."}, "a": "C"}, {"n": 83, "q": "Phong trào “Bình dân học vụ số” được yêu cầu triển khai như thế nào?", "o": {"A": "Chỉ ở các trung tâm hành chính.", "B": "Triển khai toàn diện, sâu rộng, đến tận tổ, bản.", "C": "Chỉ dành cho các đối tượng có trình độ học vấn cao.", "D": "Tập trung vào việc đào tạo chuyên sâu cho các chuyên gia."}, "a": "B"}, {"n": 84, "q": "Việc tổ chức phong trào “Bình dân học vụ số” nhằm mục đích gì để góp phần vào tiến trình phát triển đất nước?", "o": {"A": "Đẩy mạnh các hoạt động du lịch quốc tế.", "B": "Đẩy mạnh chuyển đổi số quốc gia.", "C": "Xây dựng các khu công nghiệp mới.", "D": "Khuyến khích đầu tư vào các ngành công nghiệp truyền thống."}, "a": "B"}, {"n": 85, "q": "Mục tiêu chung của phong trào “Bình dân học vụ số” hướng đến việc giúp người dân đổi mới sáng tạo và khai thác thành quả nào?", "o": {"A": "Thành quả của nông nghiệp truyền thống.", "B": "Thành quả khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số mang lại.", "C": "Thành quả của các ngành công nghiệp nặng.", "D": "Thành quả của các hoạt động văn hóa, nghệ thuật."}, "a": "B"}, {"n": 86, "q": "Để phong trào “Bình dân học vụ số” thành công, ai cần đóng vai trò chỉ đạo?", "o": {"A": "Chỉ các chuyên gia công nghệ.", "B": "Người đứng đầu cấp ủy, chính quyền các cấp.", "C": "Các tổ chức phi chính phủ.", "D": "Học sinh, sinh viên."}, "a": "B"}, {"n": 87, "q": "Việc triển khai phong trào “Bình dân học vụ số” toàn diện, sâu rộng đến tận đâu?", "o": {"A": "Chỉ cấp xã.", "B": "Chỉ các trường học.", "C": "Tất cả mọi người.", "D": "Chỉ các cơ quan hành chính."}, "a": "C"}, {"n": 88, "q": "Một trong những nội dung chính của Phong trào “Bình dân học vụ số” là gì?", "o": {"A": "Xây dựng các công trình giao thông hiện đại.", "B": "Tuyên truyền, phổ biến nhằm làm rõ nhận thức và hành động của các cấp về chuyển đổi số.", "C": "Tổ chức các giải đấu thể thao chuyên nghiệp.", "D": "Nghiên cứu các loài thực vật quý hiếm."}, "a": "B"}, {"n": 89, "q": "Nội dung tuyên truyền, phổ biến trong phong trào “Bình dân học vụ số” hướng đến đối tượng nào?", "o": {"A": "Chỉ các nhà khoa học.", "B": "Cấp ủy, tổ chức đảng, chính quyền, đoàn thể, cán bộ, đảng viên và Nhân dân.", "C": "Chỉ các doanh nghiệp lớn.", "D": "Chỉ học sinh tiểu học."}, "a": "B"}, {"n": 90, "q": "Việc xây dựng cơ chế, chính sách trong phong trào “Bình dân học vụ số” nhằm mục tiêu gì đối với doanh nghiệp?", "o": {"A": "Giới hạn sự phát triển của doanh nghiệp.", "B": "Thúc đẩy doanh nghiệp là trung tâm, mục tiêu, động lực của chuyển đổi số.", "C": "Áp đặt các quy định nghiêm ngặt về sản xuất.", "D": "Chỉ khuyến khích doanh nghiệp truyền thống."}, "a": "B"}];
+const app = document.getElementById('app');
+let st = null;
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+document.getElementById('count').textContent = DATA.length + ' câu trắc nghiệm';
+
+document.getElementById('theme').onclick=()=>{
+  const r=document.documentElement;
+  const dark = r.dataset.theme==='dark' || (!r.dataset.theme && matchMedia('(prefers-color-scheme:dark)').matches);
+  r.dataset.theme = dark?'light':'dark';
+};
+
+function home(){
+  st=null;
+  app.innerHTML = `<div class="card">
+    <h1>Làm bài trắc nghiệm</h1>
+    <p class="muted">Chọn một đáp án cho mỗi câu. Trang báo đúng hoặc sai ngay và hiện đáp án đúng. Cuối bài bạn xem lại các câu làm sai.</p>
+    <label class="chk"><input type="checkbox" id="shuf" checked> Trộn thứ tự câu hỏi</label>
+    <div class="opts-row"><button class="btn primary" id="start" type="button">Bắt đầu (${DATA.length} câu)</button></div>
+    <p class="hint">Phím tắt: nhấn A, B, C, D để chọn đáp án, Enter để sang câu tiếp.</p>
+  </div>`;
+  document.getElementById('start').onclick=()=>start(DATA,document.getElementById('shuf').checked);
+}
+
+function start(list,doShuffle){
+  st={list:doShuffle?shuffle(list):list.slice(),i:0,picked:null,answers:[]};
+  render();
+}
+
+function render(){
+  const q=st.list[st.i], total=st.list.length, done=st.picked!==null;
+  const right=st.answers.filter(a=>a.ok).length;
+  const pct=Math.round((st.i+(done?1:0))/total*100);
+  const last=st.i===total-1;
+  app.innerHTML=`
+    <div class="bar">
+      <div class="bar-row"><span>Câu ${st.i+1} / ${total}</span><span>Đúng ${right} / ${st.answers.length}</span></div>
+      <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div class="fill" style="width:${pct}%"></div></div>
+    </div>
+    <div class="card">
+      <div class="qno">Câu ${q.n} trong bộ đề</div>
+      <p class="q">${esc(q.q)}</p>
+      <ul class="opts">${['A','B','C','D'].filter(k=>q.o[k]!==undefined).map(k=>{
+        let c='';
+        if(done){ if(k===q.a)c='ok'; else if(k===st.picked)c='bad'; else c='dim'; }
+        return `<li><button class="opt ${c}" type="button" data-k="${k}" ${done?'disabled':''}><span class="k">${k}</span><span class="t">${esc(q.o[k])}</span></button></li>`}).join('')}</ul>
+      ${done?(st.picked===q.a
+        ?`<div class="verdict ok" role="status">✓ Đúng rồi</div>`
+        :`<div class="verdict bad" role="status">✗ Sai <span>Đáp án đúng là ${q.a}</span></div>`):''}
+    </div>
+    <div class="nav">
+      <button class="btn" type="button" id="quit">Thoát</button>
+      ${done?`<button class="btn primary" type="button" id="next">${last?'Xem kết quả':'Câu tiếp theo'}</button>`:''}
+    </div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b.dataset.k));
+  document.getElementById('quit').onclick=()=>{ if(st.answers.length===0||document.getElementById('quit').dataset.sure){home()} else {const b=document.getElementById('quit');b.dataset.sure=1;b.textContent='Bấm lần nữa để thoát'} };
+  const n=document.getElementById('next'); if(n){n.onclick=next;n.focus({preventScroll:true})}
+  if(!done) window.scrollTo({top:0});
+}
+
+function pick(k){
+  if(st.picked!==null)return;
+  const q=st.list[st.i];
+  st.picked=k;
+  st.answers.push({q,k,ok:k===q.a});
+  render();
+}
+function next(){
+  if(st.i>=st.list.length-1){result();return}
+  st.i++;st.picked=null;render();
+}
+
+function result(){
+  const total=st.answers.length, right=st.answers.filter(a=>a.ok).length;
+  const wrong=st.answers.filter(a=>!a.ok);
+  const pct=Math.round(right/total*100);
+  const msg=pct>=90?'Rất tốt.':pct>=70?'Khá tốt, xem lại vài câu sai bên dưới.':pct>=50?'Cần ôn thêm một chút.':'Nên đọc lại tài liệu rồi làm lại.';
+  app.innerHTML=`<div class="card">
+    <div class="qno">Kết quả</div>
+    <div class="score">${right}<small> / ${total}</small></div>
+    <p class="muted" style="margin:8px 0 0">${pct}% câu đúng. ${msg}</p>
+    <div class="opts-row">
+      ${wrong.length?`<button class="btn primary" id="rw" type="button">Làm lại ${wrong.length} câu sai</button>`:''}
+      <button class="btn" id="again" type="button">Làm lại toàn bộ</button>
+    </div>
+  </div>
+  ${wrong.length?`<h2 style="margin-top:24px">Các câu làm sai</h2><div class="review">${wrong.map(a=>`
+    <div class="rv"><p>Câu ${a.q.n}. ${esc(a.q.q)}</p>
+      <div class="line bad"><b>Bạn chọn ${a.k}.</b> ${esc(a.q.o[a.k])}</div>
+      <div class="line ok"><b>Đúng là ${a.q.a}.</b> ${esc(a.q.o[a.q.a])}</div></div>`).join('')}</div>`:''}`;
+  const rw=document.getElementById('rw'); if(rw) rw.onclick=()=>start(wrong.map(a=>a.q),true);
+  document.getElementById('again').onclick=home;
+  window.scrollTo({top:0});
+}
+
+document.addEventListener('keydown',e=>{
+  if(!st||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toUpperCase();
+  if(st.picked===null&&['A','B','C','D'].includes(k)&&document.querySelector(`.opt[data-k="${k}"]`))pick(k);
+  else if(e.key==='Enter'&&st.picked!==null&&document.getElementById('next')&&document.activeElement.id!=='next'){next()}
+});
+home();
+</script>
+
+</body></html>
